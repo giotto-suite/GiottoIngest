@@ -18,9 +18,11 @@
 #' @param root directory the `tile_index=` partitions are written under
 #' @param qv_threshold minimum quality score kept (`NULL` keeps all)
 #' @param flip negate y
-#' @param geom write the WKB `geom` column and its GeoParquet metadata
+#' @param geom write the WKB `geom` column and its GeoParquet metadata.
+#'   Default `FALSE`: GiottoDisk reads points from `x_index`/`y_index`
 #' @param transcript_id write `transcript_id`, synthesized as
-#'   `(ords << 32) + row within the grid cell` (v6 archives ship no ids)
+#'   `(ords << 32) + row within the grid cell`. Default `FALSE`: v6
+#'   archives ship no ids
 #' @param window_rows rows decoded per read
 #' @param buffer_rows rows buffered per grid cell before a write
 #' @param threads grid cells decoded at once
@@ -28,8 +30,8 @@
 #'   (`s^2` x 4 matrix, xmin xmax ymin ymax)
 #' @export
 gi_atera_tx_cells <- function(zarr_path, tiles, ords, s, tile_index, gene_names,
-    cw_gene, root, qv_threshold = 20, flip = TRUE, geom = TRUE,
-    transcript_id = TRUE, window_rows = 4194304, buffer_rows = 4194304,
+    cw_gene, root, qv_threshold = 20, flip = TRUE, geom = FALSE,
+    transcript_id = FALSE, window_rows = 4194304, buffer_rows = 4194304,
     threads = 1L) {
     n <- length(tiles)
     if (length(ords) != n || length(s) != n || length(tile_index) != n) {

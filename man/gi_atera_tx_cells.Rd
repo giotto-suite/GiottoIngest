@@ -15,8 +15,8 @@ gi_atera_tx_cells(
   root,
   qv_threshold = 20,
   flip = TRUE,
-  geom = TRUE,
-  transcript_id = TRUE,
+  geom = FALSE,
+  transcript_id = FALSE,
   window_rows = 4194304,
   buffer_rows = 4194304,
   threads = 1L
@@ -42,10 +42,12 @@ mapping}
 
 \item{flip}{negate y}
 
-\item{geom}{write the WKB \code{geom} column and its GeoParquet metadata}
+\item{geom}{write the WKB \code{geom} column and its GeoParquet metadata.
+Default \code{FALSE}: GiottoDisk reads points from \code{x_index}/\code{y_index}}
 
 \item{transcript_id}{write \code{transcript_id}, synthesized as
-\verb{(ords << 32) + row within the grid cell} (v6 archives ship no ids)}
+\verb{(ords << 32) + row within the grid cell}. Default \code{FALSE}: v6
+archives ship no ids}
 
 \item{window_rows}{rows decoded per read}
 
