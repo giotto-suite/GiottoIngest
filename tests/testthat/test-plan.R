@@ -29,7 +29,8 @@ test_that("gi_write_points() writes GiottoDisk's store from a quadtree plan", {
     fp <- tilework::quadtreePlan(src, tiles = seed_tiles(gi_extent(src)$ext), threshold = 400,
         threads = 2L, verbose = FALSE)
     out <- tempfile("rs_")
-    w <- gi_write_points(src, fp, out, "gene", to_string = ts, threads = 2L)
+    w <- gi_write_points(src, fp, out, "gene", to_string = ts, geom = r_writes_geom(),
+        threads = 2L)
     expect_identical(w$counts, r$n[r$n > 0])
     expect_identical(compare_tile_roots(r$root, out, "tid", "row_index"), character(0))
     geo <- function(root) {
@@ -55,7 +56,7 @@ test_that("empty plan tiles leave gaps in the tile numbering, as in GiottoDisk",
         type = "points")
     r_root <- gd()$.idpath(st@path, st@uid)
     out <- tempfile("rs_")
-    w <- gi_write_points(gi_source(f, "x", "y"), fp, out, "gene")
+    w <- gi_write_points(gi_source(f, "x", "y"), fp, out, "gene", geom = r_writes_geom())
     expect_identical(w$tile_index, c(1L, 3L))
     expect_identical(basename(tile_dirs(out)), c("tile_index=001", "tile_index=003"))
     expect_identical(compare_tile_roots(r_root, out, "tid", "row_index"), character(0))

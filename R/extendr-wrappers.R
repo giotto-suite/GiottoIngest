@@ -11,7 +11,7 @@ NULL
 #' Each thread takes the next grid cell in the given order, so pass them
 #' largest first.
 #' @keywords internal
-atera_tx_cells_rs <- function(zarr_path, tiles, ords, s, tile_index, gene_names, cw_gene, root, qv_threshold, flip, window_rows, buffer_rows, threads) .Call(wrap__atera_tx_cells_rs, zarr_path, tiles, ords, s, tile_index, gene_names, cw_gene, root, qv_threshold, flip, window_rows, buffer_rows, threads)
+atera_tx_cells_rs <- function(zarr_path, tiles, ords, s, tile_index, gene_names, cw_gene, root, qv_threshold, flip, geom, transcript_id, window_rows, buffer_rows, threads) .Call(wrap__atera_tx_cells_rs, zarr_path, tiles, ords, s, tile_index, gene_names, cw_gene, root, qv_threshold, flip, geom, transcript_id, window_rows, buffer_rows, threads)
 
 #' What this build can do, for GiottoDisk to gate on (see `has_capability()`).
 #' Names are only ever added; a build without one falls back to R.

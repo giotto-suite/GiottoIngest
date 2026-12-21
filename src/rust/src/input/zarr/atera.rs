@@ -17,6 +17,10 @@ pub struct Opts {
     pub root: String,
     pub qv_threshold: Option<f64>,
     pub flip: bool,
+    /// write the WKB `geom` column and its geoparquet metadata
+    pub geom: bool,
+    /// write the synthesized `transcript_id` (v6 archives ship none)
+    pub transcript_id: bool,
     pub window_rows: usize,
     pub buffer_rows: usize,
 }
@@ -202,7 +206,7 @@ pub fn run_cell(zarr: &str, cp: &CellPlan, lk: &Lookups, o: &Opts) -> Result<Cel
                 for yv in b.y.iter_mut() { *yv = -*yv; }
             }
             let dir = format!("{}/tile_index={:03}", o.root, cp.tile_index[i]);
-            write_points(&dir, *n_part, counts[i], b, cp.ord, lk)?;
+            write_points(&dir, *n_part, counts[i], b, cp.ord, lk, o)?;
             counts[i] += b.len() as f64;
             b.clear();
         }

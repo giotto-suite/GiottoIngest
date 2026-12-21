@@ -30,16 +30,25 @@ test_that("Atera zarr grid cells decode and write as GiottoDisk's R decoder", {
     s <- vapply(cells, function(t) plan$s[plan$tile == t][1L], numeric(1))
     ti <- lapply(cells, function(t) plan$tile_index[plan$tile == t])
 
+    # every column, then neither `geom` nor `transcript_id`: R leaves them
+    # out through its points_wkb option and `dropcols`. A GiottoDisk
+    # without the option always writes `geom`.
+    cols <- list(all = c(geom = TRUE, tid = TRUE), none = c(geom = FALSE, tid = FALSE))
+    if (!exists(".writes_points_wkb", envir = ns, inherits = FALSE)) cols$none <- NULL
     # whole buffers (one part per tile), then small ones: many parts per
     # tile, so row_index continues across parts
-    for (rows in c(4194304, 97)) {
+    for (cl in cols) for (rows in c(4194304, 97)) {
         r_root <- tempfile("r_"); rs_root <- tempfile("rs_")
+        old <- options(giottodisk.points_wkb = cl[["geom"]])
         r_res <- lapply(cells, function(t) ns$.atera_tx_cell_worker(z, t, plan, r_root, "uid0",
             qv_threshold = 20, flip = TRUE, window_rows = rows, buffer_rows = rows,
-            compression = ns$.parquet_compression()))
+            compression = ns$.parquet_compression(),
+            dropcols = if (!cl[["tid"]]) "transcript_id" else character(0L)))
+        options(old)
         rs_res <- gi_atera_tx_cells(z, cells, ords, s, ti, lk$gene_names, lk$cw_gene,
-            root = rs_root, qv_threshold = 20, flip = TRUE, window_rows = rows,
-            buffer_rows = rows, threads = 2L)
+            root = rs_root, qv_threshold = 20, flip = TRUE, geom = cl[["geom"]],
+            transcript_id = cl[["tid"]], window_rows = rows, buffer_rows = rows,
+            threads = 2L)
         for (k in seq_along(cells)) {
             expect_identical(rs_res[[k]]$tile_index, as.integer(r_res[[k]]$tile_index))
             expect_identical(rs_res[[k]]$counts, as.numeric(r_res[[k]]$counts))

@@ -15,6 +15,8 @@ gi_atera_tx_cells(
   root,
   qv_threshold = 20,
   flip = TRUE,
+  geom = TRUE,
+  transcript_id = TRUE,
   window_rows = 4194304,
   buffer_rows = 4194304,
   threads = 1L
@@ -39,6 +41,11 @@ mapping}
 \item{qv_threshold}{minimum quality score kept (\code{NULL} keeps all)}
 
 \item{flip}{negate y}
+
+\item{geom}{write the WKB \code{geom} column and its GeoParquet metadata}
+
+\item{transcript_id}{write \code{transcript_id}, synthesized as
+\verb{(ords << 32) + row within the grid cell} (v6 archives ship no ids)}
 
 \item{window_rows}{rows decoded per read}
 

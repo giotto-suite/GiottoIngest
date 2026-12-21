@@ -5,7 +5,8 @@
 # Run R's writer and the Rust plan + write on the same source; return both.
 both_stores <- function(x, sx = "x", sy = "y", flip = FALSE, filters = list(),
                         to_string = character(), id_col = "gene", threshold = 400,
-                        threads = 2L, spill_rows = 4e6, geom = TRUE, chunk_size = 250L) {
+                        threads = 2L, spill_rows = 4e6, geom = r_writes_geom(),
+                        chunk_size = 250L) {
     f <- if (is.character(x)) x else write_pq(x, chunk_size = chunk_size)
     qs <- make_qs(f, sx, sy, flip, filters, to_string)
     r <- r_point_store(qs, tempfile("r_"), threshold, id_col, sx, sy)
@@ -162,7 +163,7 @@ test_that("`drop` leaves the columns out", {
     f <- write_pq(synth_points(1000))
     src <- gi_source(f, "x", "y")
     plan <- rs_plan(src, Inf)
-    s <- rs_point_store(src, plan, tempfile(), "gene", drop = "qv")
+    s <- rs_point_store(src, plan, tempfile(), "gene", drop = "qv", geom = TRUE)
     expect_identical(names(read_tile(tile_dirs(s$root)[1])),
         c("row_index", "x_index", "y_index", "geom", "feat_ID", "tid"))
 })
