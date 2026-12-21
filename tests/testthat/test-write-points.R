@@ -64,15 +64,14 @@ test_that("uint32 columns get the type R gives them", {
     expect_same_store(both_stores(write_pq(tbl)))
 })
 
-test_that("each tile is in Morton order of its own extent, row_index in source order", {
+test_that("each tile is in Morton order of its own extent, row_index in write order", {
     skip_if_no_reference()
     b <- both_stores(synth_points(6000, digits = 3), flip = TRUE)
     for (d in tile_dirs(b$s$root)) {
         t <- read_tile(d)
         expect_true(in_morton_order(t), label = basename(d))
-        expect_setequal(t$row_index, seq_len(nrow(t)))
-        # row_index numbers the tile's rows in source order
-        expect_identical(t$tid[order(t$row_index)], sort(t$tid))
+        # row_index numbers the tile's rows as written, after the Morton sort
+        expect_identical(t$row_index, seq_len(nrow(t)))
     }
 })
 
