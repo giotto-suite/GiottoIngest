@@ -102,7 +102,7 @@ fn gi_write_point_tiles_rs(files: Strings, x: &str, y: &str, flip_y: bool, f_col
 /// @keywords internal
 #[extendr]
 fn capabilities_rs() -> Vec<String> {
-    ["points_parquet", "points_atera_zarr"].iter().map(|s| s.to_string()).collect()
+    ["points_parquet", "points_atera_zarr", "points_atera_zarr_cols"].iter().map(|s| s.to_string()).collect()
 }
 
 /// GeoParquet metadata of a point store with extent `ext` (xmin, xmax, ymin,
@@ -150,6 +150,8 @@ fn atera_tx_cells_rs(
     root: &str,
     qv_threshold: f64,
     flip: bool,
+    geom: bool,
+    transcript_id: bool,
     window_rows: f64,
     buffer_rows: f64,
     threads: i32,
@@ -181,6 +183,8 @@ fn atera_tx_cells_rs(
         root: root.to_string(),
         qv_threshold: if qv_threshold.is_nan() { None } else { Some(qv_threshold) },
         flip,
+        geom,
+        transcript_id,
         window_rows: window_rows as usize,
         buffer_rows: buffer_rows as usize,
     };

@@ -15,6 +15,8 @@ atera_tx_cells_rs(
   root,
   qv_threshold,
   flip,
+  geom,
+  transcript_id,
   window_rows,
   buffer_rows,
   threads

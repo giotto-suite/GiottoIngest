@@ -26,5 +26,8 @@ its capability, so an older build without it falls back to R:
 (\code{\link[=gi_source]{gi_source()}}, \code{\link[=gi_write_points]{gi_write_points()}}).
 \item \code{"points_atera_zarr"}: Atera v1 \code{transcripts.zarr.zip} grid cells
 (\code{\link[=gi_atera_tx_cells]{gi_atera_tx_cells()}}).
+\item \code{"points_atera_zarr_cols"}: \code{\link[=gi_atera_tx_cells]{gi_atera_tx_cells()}} takes \code{geom} and
+\code{transcript_id} (both off by default; builds without the capability
+always write them).
 }
 }

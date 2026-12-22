@@ -18,6 +18,11 @@
 #' @param root directory the `tile_index=` partitions are written under
 #' @param qv_threshold minimum quality score kept (`NULL` keeps all)
 #' @param flip negate y
+#' @param geom write the WKB `geom` column and its GeoParquet metadata.
+#'   Default `FALSE`: GiottoDisk reads points from `x_index`/`y_index`
+#' @param transcript_id write `transcript_id`, synthesized as
+#'   `(ords << 32) + row within the grid cell`. Default `FALSE`: v6
+#'   archives ship no ids
 #' @param window_rows rows decoded per read
 #' @param buffer_rows rows buffered per grid cell before a write
 #' @param threads grid cells decoded at once
@@ -25,8 +30,9 @@
 #'   (`s^2` x 4 matrix, xmin xmax ymin ymax)
 #' @export
 gi_atera_tx_cells <- function(zarr_path, tiles, ords, s, tile_index, gene_names,
-    cw_gene, root, qv_threshold = 20, flip = TRUE, window_rows = 4194304,
-    buffer_rows = 4194304, threads = 1L) {
+    cw_gene, root, qv_threshold = 20, flip = TRUE, geom = FALSE,
+    transcript_id = FALSE, window_rows = 4194304, buffer_rows = 4194304,
+    threads = 1L) {
     n <- length(tiles)
     if (length(ords) != n || length(s) != n || length(tile_index) != n) {
         stop("[GiottoIngest] `tiles`, `ords`, `s` and `tile_index` need one entry per grid cell",
@@ -39,8 +45,8 @@ gi_atera_tx_cells <- function(zarr_path, tiles, ords, s, tile_index, gene_names,
         as.integer(ords), as.integer(s), lapply(tile_index, as.integer),
         as.character(gene_names), as.integer(cw_gene), path.expand(root),
         if (is.null(qv_threshold)) NA_real_ else as.numeric(qv_threshold),
-        isTRUE(flip), as.numeric(window_rows), as.numeric(buffer_rows),
-        .threads(threads)))
+        isTRUE(flip), isTRUE(geom), isTRUE(transcript_id),
+        as.numeric(window_rows), as.numeric(buffer_rows), .threads(threads)))
     lapply(res, function(r) {
         r$bounds <- matrix(r$bounds, ncol = 4L, byrow = TRUE,
             dimnames = list(NULL, c("xmin", "xmax", "ymin", "ymax")))

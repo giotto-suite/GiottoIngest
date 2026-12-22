@@ -105,9 +105,16 @@ r_point_store <- function(qs, out, threshold, id_col, sx, sy) {
         bounds = unname(st@tiles@bounds), n = as.numeric(st@tiles@metadata$n_records))
 }
 
+# Whether GiottoDisk's R writer writes the WKB `geom` of points: always before
+# its giottodisk.points_wkb option, after it only when the option is on.
+r_writes_geom <- function() {
+    f <- get0(".writes_points_wkb", envir = gd(), inherits = FALSE)
+    is.null(f) || f()
+}
+
 # GiottoIngest's write of the same store, on the given plan.
 rs_point_store <- function(src, plan, out, id_col, to_string = character(), drop = character(),
-                           geom = TRUE, threads = 2L, spill_rows = 4e6) {
+                           geom = r_writes_geom(), threads = 2L, spill_rows = 4e6) {
     keep <- which(plan$n > 0)
     b <- plan$bounds
     geo <- gd()$.geoparquet_metadata(geom_col = "geom", geomtype = "points", crs = "",
