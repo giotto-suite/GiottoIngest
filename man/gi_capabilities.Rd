@@ -29,5 +29,7 @@ its capability, so an older build without it falls back to R:
 \item \code{"points_atera_zarr_cols"}: \code{\link[=gi_atera_tx_cells]{gi_atera_tx_cells()}} takes \code{geom} and
 \code{transcript_id} (both off by default; builds without the capability
 always write them).
+\item \code{"points_row_index_write_order"}: point tiles number \code{row_index} in
+write (Morton) order and store it delta-encoded.
 }
 }

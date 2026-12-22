@@ -10,6 +10,8 @@
 #' - `"points_atera_zarr_cols"`: [gi_atera_tx_cells()] takes `geom` and
 #'   `transcript_id` (both off by default; builds without the capability
 #'   always write them).
+#' - `"points_row_index_write_order"`: point tiles number `row_index` in
+#'   write (Morton) order and store it delta-encoded.
 #'
 #' @param name capability name
 #' @returns `gi_capabilities()`: character vector; `has_capability()`: `TRUE` or

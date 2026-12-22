@@ -62,6 +62,7 @@ test_that("Atera zarr grid cells decode and write as GiottoDisk's R decoder", {
             for (f in rf) {
                 a <- arrow::read_parquet(file.path(rp[[d]], f))
                 b <- arrow::read_parquet(file.path(sp[[d]], f))
+                if (!r_numbers_write_order()) a$row_index <- b$row_index <- NULL
                 # same rows in the same (Morton) order, every column
                 expect_identical(as.data.frame(b), as.data.frame(a), label = paste(d, f))
                 geo <- function(p) arrow::ParquetFileReader$create(p)$GetSchema()$metadata$geo

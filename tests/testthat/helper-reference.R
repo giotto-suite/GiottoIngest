@@ -112,6 +112,12 @@ r_writes_geom <- function() {
     is.null(f) || f()
 }
 
+# Whether GiottoDisk's R writer numbers points in write (Morton) order, as
+# GiottoIngest does; before 0.0.0.24 it numbered them in arrival order.
+r_numbers_write_order <- function() {
+    utils::packageVersion("GiottoDisk") >= "0.0.0.24"
+}
+
 # GiottoIngest's write of the same store, on the given plan.
 rs_point_store <- function(src, plan, out, id_col, to_string = character(), drop = character(),
                            geom = r_writes_geom(), threads = 2L, spill_rows = 4e6) {

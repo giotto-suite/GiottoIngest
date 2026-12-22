@@ -102,7 +102,8 @@ fn gi_write_point_tiles_rs(files: Strings, x: &str, y: &str, flip_y: bool, f_col
 /// @keywords internal
 #[extendr]
 fn capabilities_rs() -> Vec<String> {
-    ["points_parquet", "points_atera_zarr", "points_atera_zarr_cols"].iter().map(|s| s.to_string()).collect()
+    ["points_parquet", "points_atera_zarr", "points_atera_zarr_cols",
+     "points_row_index_write_order"].iter().map(|s| s.to_string()).collect()
 }
 
 /// GeoParquet metadata of a point store with extent `ext` (xmin, xmax, ymin,

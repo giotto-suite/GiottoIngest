@@ -1,6 +1,6 @@
 Package: GiottoIngest
 Title: Rust Ingest Backend for GiottoDisk Stores
-Version: 0.1.1
+Version: 0.1.2
 Authors@R: 
     person("Ruben", "Dries", , "rdries@bu.edu", role = c("aut", "cre"))
 Description: Prototype Rust backend that reads spatial omics inputs fast
